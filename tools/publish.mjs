@@ -54,7 +54,7 @@ async function main() {
   const token=await tokenFor(JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT||"{}"));
   const r=bounds(),events=[];
   for(let i=0;i<matching.length;i++) events.push(...await calendar(matching[i],palette[i],token,r));
-  const cipher=seal({published:new Date().toISOString(),windowStart:date(r.start),windowEnd:date(r.end),events},pass);
+  const cipher=seal({published:new Date().toISOString(),windowStart:date(new Date(r.start)),windowEnd:date(new Date(r.end)),events},pass);
   await mkdir("site",{recursive:true});
   await copyFile("web/index.html","site/index.html");
   await writeFile("site/calendar.enc.json",JSON.stringify(cipher));
