@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base target="_top">
+<style>
+:root{color-scheme:light dark;--bg:#f5f6f8;--surface:#fff;--fg:#1e293b;--muted:#64748b;--line:#e1e5ed;--accent:#315ca7;--today:#e8effd;--hover:#f0f4fa;--danger:#a23b32}
+@media(prefers-color-scheme:dark){:root{--bg:#151922;--surface:#202633;--fg:#e5eaf3;--muted:#aab4c4;--line:#384153;--accent:#a7c3ff;--today:#283956;--hover:#303a4c;--danger:#ffb3ab}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 12px}button:hover{background:var(--hover)}button[aria-pressed=true]{background:var(--today);color:var(--accent);border-color:var(--accent);font-weight:600}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{padding:22px 24px 18px;border-bottom:1px solid var(--line);background:var(--surface);display:flex;align-items:center;gap:12px;flex-wrap:wrap}header h1{margin:0;font-size:21px;letter-spacing:-.3px}header .tag{font-size:11px;padding:3px 9px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}header .zone{margin-left:auto;color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:16px;max-width:1700px;margin:0 auto;padding:18px}aside,main{border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}aside{padding:16px;height:fit-content}aside h2{font-size:14px;margin:0 0 12px}.select-actions{display:flex;gap:6px;margin-bottom:10px}.select-actions button{font-size:12px;padding:5px 9px}.calendar-choice{display:flex;gap:8px;align-items:center;padding:8px 0;cursor:pointer;overflow-wrap:anywhere}.calendar-choice input{margin:0;flex-shrink:0;accent-color:var(--accent)}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0;background:var(--event-color)}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}.nav,.views{display:flex;gap:5px;align-items:center}.toolbar h2{font-size:18px;margin:0;flex:1;min-width:135px}.views button{padding:7px 10px}.status{padding:8px 16px;color:var(--muted);font-size:12px;min-height:32px}.status.error{color:var(--danger)}.scroll{overflow-x:auto}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:700px;border-top:1px solid var(--line)}.weekday{padding:9px;text-align:center;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}.day{padding:7px;min-height:117px;min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.week .day{min-height:340px}.day:nth-child(7n){border-right:0}.day.outside{background:var(--bg)}.day.outside .day-number{color:var(--muted)}.day.today{background:var(--today)}.day-number{font-size:12px;font-weight:600;display:inline-block;margin:0 0 7px}.day.today .day-number{color:var(--accent)}.event{border-left:3px solid var(--event-color);border-radius:4px;background:var(--hover);margin:0 0 5px;padding:5px 7px;overflow-wrap:anywhere;line-height:1.35}.event .time{font-size:10px;color:var(--muted);display:block}.event .event-title{font-size:12px;display:block}.event .calendar-name{font-size:10px;color:var(--muted)}.agenda{padding:0 16px 16px}.agenda-section{padding:12px 0;border-bottom:1px solid var(--line)}.agenda-section h3{font-size:14px;margin:0 0 9px}.agenda-section .event{padding:8px 11px;display:grid;grid-template-columns:115px 1fr;gap:2px 8px}.agenda-section .event .time{font-size:12px;grid-row:span 2}.agenda-section .event .event-title{font-size:14px}.empty{padding:20px 16px;color:var(--muted)}.footnote{font-size:11px;color:var(--muted);margin-top:12px}.mobile-hint{display:none}@media(max-width:760px){header{padding:14px 15px}.layout{display:block;padding:9px}aside{margin-bottom:10px;padding:12px}aside h2{margin-bottom:8px}#choices{display:flex;flex-wrap:wrap;gap:0 15px}.calendar-choice{max-width:100%;padding:5px 0}.toolbar{padding:12px;gap:8px}.toolbar h2{order:-1;flex-basis:100%}.views{margin-left:auto}.toolbar button{padding:7px 9px}.mobile-hint{display:block;color:var(--muted);font-size:11px;padding:0 12px 8px}.agenda-section .event{grid-template-columns:96px 1fr}.footnote{display:none}}
+.layout{display:block;max-width:1300px}.login-panel{max-width:480px;margin:40px auto;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.login-panel h2{margin-top:0}.login-panel p{color:var(--muted)}.key-row{display:flex;gap:8px;margin-top:8px}.key-row input{min-width:0;flex:1;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}.remember-row{display:flex;gap:8px;align-items:center;margin-top:14px;cursor:pointer}.remember-row input{accent-color:var(--accent);width:17px;height:17px;margin:0}.remember-hint{font-size:12px;margin:6px 0 0}#loginError{color:var(--danger)}[hidden]{display:none!important}@media(max-width:520px){.login-panel{margin:16px}}
+</style>
+</head>
+<body>
+<header><h1>共有カレンダー</h1><span class="tag">READ ONLY</span><span class="zone">日本時間 · JST</span></header>
+<div id="login" class="login-panel"><form id="keyForm"><h2>閲覧キーを入力</h2><p>共有者から受け取った閲覧キーで予定を確認できます。</p><label for="keyInput">閲覧キー</label><div class="key-row"><input id="keyInput" type="password" autocomplete="off" required spellcheck="false"><button type="submit">表示</button></div><label class="remember-row"><input id="rememberKey" type="checkbox">このブラウザに閲覧キーを保存する</label><p class="remember-hint">共用端末ではキーを保存しないでください。</p><p id="loginError" role="alert"></p></form></div>
+<div class="layout" id="viewer" hidden>
+  <main>
+    <div class="toolbar"><div class="nav"><button id="prev" aria-label="前の期間">‹</button><button id="today">今日</button><button id="next" aria-label="次の期間">›</button></div><h2 id="rangeLabel"></h2><div class="views" aria-label="表示形式"><button data-view="month">月</button><button data-view="week">週</button><button data-view="list">一覧</button></div><button id="refresh" aria-label="予定を再取得">更新</button><button id="logout">退出</button></div>
+    <div id="status" class="status" role="status" aria-live="polite">準備中…</div><div id="hint" class="mobile-hint" hidden>横にスクロールすると全曜日を表示できます。</div><div id="content"></div>
+  </main>
+</div>
+<script>
+async function decryptCalendarSnapshot(data,passphrase){
+ const bytes=(s)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ if(data.v!==1)throw Error('unsupported snapshot');
+ const salt=bytes(data.salt),iv=bytes(data.iv);
+ if(salt.length!==16||iv.length!==12)throw Error('invalid snapshot');
+ const utf=new TextEncoder();
+ const pass=await crypto.subtle.importKey('raw',utf.encode(passphrase),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},pass,{name:'AES-GCM',length:256},false,['decrypt']);
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:utf.encode('calendar-pages:v1'),tagLength:128},key,bytes(data.ciphertext));
+ const result=JSON.parse(new TextDecoder().decode(plain));
+ if(!result||!Array.isArray(result.events)||!Number.isFinite(Date.parse(result.published)))throw Error('invalid data');
+ return result;
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='shared-calendar-pages:'+location.pathname+':v1';
+const SAVED_KEY=KEY+':access-key';
+const WEEKDAYS=['月','火','水','木','金','土','日'];
+const tokyoDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'});
+const tokyoTime=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const fmtDate=d=>`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+const toDate=s=>new Date(s+'T00:00:00Z');
+function jstDate(s){const p=Object.fromEntries(tokyoDate.formatToParts(new Date(s)).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`;}
+function addDays(s,n){const d=toDate(s);d.setUTCDate(d.getUTCDate()+n);return fmtDate(d);}
+function monday(s){return addDays(s,-((toDate(s).getUTCDay()+6)%7));}
+function monthStart(s){return s.slice(0,7)+'-01';}
+function monthShift(s,n){const d=toDate(monthStart(s));d.setUTCMonth(d.getUTCMonth()+n);return fmtDate(d);}
+function today(){return jstDate(Date.now());}
+function safeColor(s){return /^#[0-9a-f]{6}$/i.test(s||'')?s:'#657ca4';}
+function readPrefs(){try{return JSON.parse(localStorage.getItem(KEY)||'null')||{};}catch(e){return {};}}
+const prefs=readPrefs();
+let viewerKey='';
+let rememberKey=false;
+function readSavedKey(){try{return localStorage.getItem(SAVED_KEY)||'';}catch(e){return '';}}
+function forgetSavedKey(){try{localStorage.removeItem(SAVED_KEY);}catch(e){}}
+function persistKey(key){try{localStorage.setItem(SAVED_KEY,key);return localStorage.getItem(SAVED_KEY)===key;}catch(e){return false;}}
+const state={view:['month','week','list'].includes(prefs.view)?prefs.view:(innerWidth<760?'list':'month'),anchor:today(),events:[],serial:0,ready:false};
+function savePrefs(){try{localStorage.setItem(KEY,JSON.stringify({view:state.view}));}catch(e){/* private browsing may disable localStorage */}}
+function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
+function range(){if(state.view==='month'){const start=monday(monthStart(state.anchor));return {start,end:addDays(start,42)};}const start=monday(state.anchor);return{start,end:addDays(start,state.view==='week'?7:14)};}
+function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
+function label(){const r=range();if(state.view==='month'){const d=toDate(state.anchor);return `${d.getUTCFullYear()}年 ${d.getUTCMonth()+1}月`;}const d=toDate(r.start),e=toDate(addDays(r.end,-1));return `${d.getUTCFullYear()}年 ${d.getUTCMonth()+1}/${d.getUTCDate()} – ${e.getUTCFullYear()!==d.getUTCFullYear()?e.getUTCFullYear()+'/':''}${e.getUTCMonth()+1}/${e.getUTCDate()}`;}
+function eventOnDay(e,day){if(e.allDay)return e.start<=day&&day<e.end;const start=new Date(e.start).getTime(),end=new Date(e.end).getTime();const from=new Date(day+'T00:00:00+09:00').getTime(),to=from+86400000;return start<to&&(end>from||(end===start&&start>=from));}
+function timeLabel(e,day){if(e.allDay)return '終日';const start=new Date(e.start),end=new Date(e.end),from=new Date(day+'T00:00:00+09:00'),to=new Date(addDays(day,1)+'T00:00:00+09:00');return `${start<from?'00:00':tokyoTime.format(start)}–${end>=to?'24:00':tokyoTime.format(end)}`;}
+function dayEvents(day){return state.events.filter(e=>eventOnDay(e,day)).sort((a,b)=>Number(b.allDay)-Number(a.allDay)||a.start.localeCompare(b.start)||a.title.localeCompare(b.title,'ja'));}
+function eventNode(e,day){const item=el('div','event');item.style.setProperty('--event-color',safeColor(e.color));item.append(el('span','time',timeLabel(e,day)),el('span','event-title',e.title));return item;}
+function dayLabel(day){const d=toDate(day);return `${d.getUTCMonth()+1}/${d.getUTCDate()} (${WEEKDAYS[(d.getUTCDay()+6)%7]})`;}
+function render(){const root=$('content');root.replaceChildren();$('rangeLabel').textContent=label();document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===state.view)));$('hint').style.display=state.view==='list'?'none':'';$('hint').hidden=state.view==='list';const r=range();if(state.view==='list'){const agenda=el('div','agenda');let count=0;for(let d=r.start;d<r.end;d=addDays(d,1)){const events=dayEvents(d);if(!events.length)continue;count+=events.length;const sec=el('section','agenda-section');sec.append(el('h3','',dayLabel(d)+(d===today()?'　今日':'')));events.forEach(e=>sec.append(eventNode(e,d,true)));agenda.append(sec);}root.append(count?agenda:el('div','empty','表示期間内に予定がありません。'));return;}
+const wrap=el('div','scroll');const grid=el('div','calendar-grid '+state.view);WEEKDAYS.forEach(w=>grid.append(el('div','weekday',w)));for(let d=r.start;d<r.end;d=addDays(d,1)){const cell=el('div','day'+(d===today()?' today':'')+(state.view==='month'&&d.slice(0,7)!==state.anchor.slice(0,7)?' outside':''));const date=toDate(d);cell.append(el('span','day-number',state.view==='week'?`${date.getUTCMonth()+1}/${date.getUTCDate()}`:String(date.getUTCDate())));dayEvents(d).forEach(e=>cell.append(eventNode(e,d,state.view==='week')));grid.append(cell);}wrap.append(grid);root.append(wrap);}
+async function decodeSnapshot(key){
+ const response=await fetch('./calendar.enc.json',{cache:'no-store',credentials:'omit'});
+ if(!response.ok)throw Error('snapshot unavailable');
+ const data=await response.json();
+ return window.decryptCalendarSnapshot(data,key);
+}
+let localSnapshot=null;
+async function load(force=false){
+ if(!viewerKey)return;
+ const serial=++state.serial, key=viewerKey;
+ status('予定を読み込み中…');$('loginError').textContent='確認中…';
+ const previouslyUnlocked=state.ready;
+ try{
+   const snap=force||!localSnapshot?await decodeSnapshot(key):localSnapshot;
+   if(serial!==state.serial||key!==viewerKey)return;
+   localSnapshot=snap;
+   state.ready=true;$('login').hidden=true;$('viewer').hidden=false;$('keyInput').value='';$('loginError').textContent='';
+   state.events=snap.events;render();
+   const storageFailed=rememberKey&&!persistKey(key);if(!rememberKey)forgetSavedKey();
+   const span=range();
+   const horizon=span.start<snap.windowStart||span.end>snap.windowEnd?' · 配信期間外の日付を含みます':'';
+   const stale=Date.now()-Date.parse(snap.published)>3600000?' · 最終更新から1時間以上経過':'';
+   status('更新 '+jstDate(snap.published)+' '+tokyoTime.format(new Date(snap.published))+horizon+stale+(storageFailed?' · キー保存不可':''),!!stale);
+ }catch(err){
+   if(serial!==state.serial)return;
+   if(previouslyUnlocked&&err.message==='snapshot unavailable'){status('更新できませんでした。前回の取得分を表示中。',true);return;}
+   localSnapshot=null;state.events=[];state.ready=false;viewerKey='';rememberKey=false;forgetSavedKey();
+   $('rememberKey').checked=false;$('viewer').hidden=true;$('login').hidden=false;$('keyInput').value='';
+   $('loginError').textContent='閲覧キーが無効か、配信データを取得できませんでした。';$('content').replaceChildren();
+ }
+}
+
+function move(n){state.anchor=state.view==='month'?monthShift(state.anchor,n):addDays(state.anchor,n*(state.view==='week'?7:14));load();}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('today').onclick=()=>{state.anchor=today();load();};$('refresh').onclick=()=>load(true);
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{state.view=b.dataset.view;savePrefs();load();});
+$('rangeLabel').textContent=label();
+$('keyForm').addEventListener('submit',e=>{e.preventDefault();viewerKey=$('keyInput').value.trim();rememberKey=$('rememberKey').checked;if(viewerKey)load();});
+$('logout').onclick=()=>{localSnapshot=null;state.serial++;state.ready=false;state.events=[];viewerKey='';rememberKey=false;forgetSavedKey();$('rememberKey').checked=false;$('viewer').hidden=true;$('login').hidden=false;$('content').replaceChildren();$('keyInput').value='';$('loginError').textContent='';};
+const saved=readSavedKey();if(saved){viewerKey=saved;rememberKey=true;$('rememberKey').checked=true;load();}
+</script>
+</body>
+</html>
