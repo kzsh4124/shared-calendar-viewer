@@ -26,8 +26,8 @@ test("wrong key and ciphertext tampering are rejected",async()=>{
  await assert.rejects(decrypt({...e,ciphertext:bad.toString("base64")},pass));
 });
 test("title-only calendar data and safe color wiring",()=>{
- const e={summary:"private",visibility:"private",id:"private",location:"private",description:"private",attendees:["private"],start:{date:"2026-12-07"},end:{date:"2026-12-08"}};
- assert.deepEqual(minimized(e,"#315e91"),{title:"予定あり",allDay:true,start:"2026-12-07",end:"2026-12-08",color:"#315e91"});
+ const e={summary:非公開の会議e",visibility:"private",id:"private",location:"private",description:"private",attendees:["private"],start:{date:"2026-12-07"},end:{date:"2026-12-08"}};
+ assert.deepEqual(minimized(e,"#315e91"),{title:"予非公開の会議,allDay:true,start:"2026-12-07",end:"2026-12-08",color:"#315e91"});
  assert.equal(minimized({...e,status:"cancelled"},"#315e91"),null);
  assert.match(html,/setProperty\('--event-color',safeColor\(e.color\)\)/);
  assert.doesNotMatch(html,/google\.script\.run/);
