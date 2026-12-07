@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <base target="_top">
+  <title>お兄さんの日常を覗こう</title>
 <style>
 :root{color-scheme:light dark;--bg:#f5f6f8;--surface:#fff;--fg:#1e293b;--muted:#64748b;--line:#e1e5ed;--accent:#315ca7;--today:#e8effd;--hover:#f0f4fa;--danger:#a23b32}
 @media(prefers-color-scheme:dark){:root{--bg:#151922;--surface:#202633;--fg:#e5eaf3;--muted:#aab4c4;--line:#384153;--accent:#a7c3ff;--today:#283956;--hover:#303a4c;--danger:#ffb3ab}}
@@ -11,8 +12,8 @@
 </style>
 </head>
 <body>
-<header><h1>共有カレンダー</h1><span class="tag">READ ONLY</span><span class="zone">日本時間 · JST</span></header>
-<div id="login" class="login-panel"><form id="keyForm"><h2>閲覧キーを入力</h2><p>共有者から受け取った閲覧キーで予定を確認できます。</p><label for="keyInput">閲覧キー</label><div class="key-row"><input id="keyInput" type="password" autocomplete="off" required spellcheck="false"><button type="submit">表示</button></div><label class="remember-row"><input id="rememberKey" type="checkbox">このブラウザに閲覧キーを保存する</label><p class="remember-hint">共用端末ではキーを保存しないでください。</p><p id="loginError" role="alert"></p></form></div>
+<header><h1>お兄さんの日常を覗こう</h1><span class="tag">READ ONLY</span><span class="zone">日本時間 · JST</span></header>
+<div id="login" class="login-panel"><form id="keyForm"><h2>閲覧キーを入力</h2><p>共有者から受け取った閲覧キーで予定を確認できます。</p><label for="keyInput">閲覧キー</label><div class="key-row"><input id="keyInput"name="password" type="password" autocomplete="current-password" required spellcheck="false"><button type="submit">表示</button></div><label class="remember-row"><input id="rememberKey" type="checkbox">このブラウザに閲覧キーを保存する</label><p class="remember-hint">共用端末ではキーを保存しないでください。</p><p id="loginError" role="alert"></p></form></div>
 <div class="layout" id="viewer" hidden>
   <main>
     <div class="toolbar"><div class="nav"><button id="prev" aria-label="前の期間">‹</button><button id="today">今日</button><button id="next" aria-label="次の期間">›</button></div><h2 id="rangeLabel"></h2><div class="views" aria-label="表示形式"><button data-view="month">月</button><button data-view="week">週</button><button data-view="list">一覧</button></div><button id="refresh" aria-label="予定を再取得">更新</button><button id="logout">退出</button></div>
