@@ -30,14 +30,13 @@ export function minimized(item,color) {
   if(item.status==="cancelled" || !item.start || !item.end) return null;
   const allDay=Boolean(item.start.date), start=allDay?item.start.date:item.start.dateTime, end=allDay?item.end.date:item.end.dateTime;
   if(!start || !end) return null;
-  const masked=["private","confidential"].includes(item.visibility);
-  const title=masked?"予定あり":String(item.summary||"予定あり").slice(0,250);
+  const title=String(item.summary||"予定あり").slice(0,250);
   return {title,start,end,allDay,color};
 }
 async function calendar(id,color,token,r) {
   const events=[];
   const url=new URL(api+encodeURIComponent(id)+"/events");
-  url.search=new URLSearchParams({singleEvents:"true",showDeleted:"false",timeMin:r.start,timeMax:r.end,timeZone:"Asia/Tokyo",maxResults:"2500",fields:"nextPageToken,items(summary,start(date,dateTime),end(date,dateTime),visibility,status)"});
+  url.search=new URLSearchParams({singleEvents:"true",showDeleted:"false",timeMin:r.start,timeMax:r.end,timeZone:"Asia/Tokyo",maxResults:"2500",fields:"nextPageToken,items(summary,start(date,dateTime),end(date,dateTime),status)"});
   for(let n=0;n<20;n++){
     const data=await call(url,{headers:{Authorization:"Bearer "+token}});
     for(const e of data.items||[]) {const v=minimized(e,color);if(v)events.push(v);}
